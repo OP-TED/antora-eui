@@ -31,7 +31,7 @@ jobs:
         run: npm install
 
       - name: Create UI bundle
-        run: gulp bundle
+        run: npm run bundle
 
       - name: Create Release
         id: create_release
