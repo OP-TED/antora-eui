@@ -4,8 +4,10 @@
   var defined_code_blocks = document.querySelectorAll('code.language-mermaid')
   if (!defined_code_blocks.length) return
 
+  // The library is part of the UI bundle, next to this script.
+  var library = new URL('vendor/mermaid-11.17.2.js', document.currentScript.src).href
   var script = document.createElement('script')
-  script.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js'
+  script.src = library
   script.onload = function () {
     var diagramDivs = []
     defined_code_blocks.forEach(function (block) {
